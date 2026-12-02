@@ -1,0 +1,684 @@
+/* ==========================================================================
+   Layra Gonçalves Beauty – Página de links
+   Mobile-first. Breakpoints: md 768px | lg 1280px | xl 1920px
+   ========================================================================== */
+
+/* ---------- Tokens ---------- */
+:root {
+  /* Primitivas (amostradas da logo, do cartaz da agenda e dos posts do Instagram) */
+  --black-900: #1a1a1a;
+  --black-700: #2e2e2e;
+  --rose-300: #f8cab6;
+  --rose-500: #d29b88;
+  --rose-800: #8d6056;
+  --slate-500: #718289;
+  --cream-50: #f8f2ee;
+  --cream-100: #efe5df;
+  --cream-300: #dccdc3;
+  --gray-sobre-mim: #dddce1; /* média da base de layra-sobre-mim.jpg, para a seção Dúvidas se fundir com a foto */
+
+  /* Semânticas */
+  --color-bg: var(--cream-50);
+  --color-bg-page: var(--cream-100);
+  --color-surface-dark: var(--black-700);
+  --color-surface-darker: var(--black-900);
+  --color-text: var(--black-900);
+  --color-text-muted: var(--black-700);
+  --color-text-on-dark: var(--cream-50);
+  --color-highlight-on-dark: var(--rose-300);
+  --color-accent: var(--rose-800);
+  --color-border: var(--cream-300);
+  --color-ring: var(--slate-500);
+
+  /* Tipografia */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-hero: 2.5rem;
+
+  /* Espaçamentos */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+
+  --card-badge-size: 3rem; /* 48px: círculo do ícone nos cards */
+  --card-min-height: 5rem; /* 80px */
+  --radius-md: 0.75rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 3rem;
+  --radius-full: 999px;
+
+  --touch-target: 2.75rem; /* 44px */
+  --card-cutout-height: 10rem; /* 160px: altura do recorte no card de destaque */
+  --card-cutout-rise: 5rem; /* 80px: espaço acima dos cards para o rosto sair do card */
+  --column-max-width: 30rem;
+  --shadow-soft: 0 0.5rem 2rem rgb(26 26 26 / 0.15);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-base: 1.0625rem;
+    --text-lg: 1.375rem;
+    --text-xl: 1.75rem;
+    --text-2xl: 2.25rem;
+    --text-hero: 3rem;
+    --column-max-width: 34rem;
+  }
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg-page);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 300;
+  line-height: 1.6;
+  font-variant-numeric: lining-nums;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3, p, ul, dl, dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+strong {
+  font-weight: 500;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* ---------- Coluna central ---------- */
+.page {
+  width: 100%;
+  max-width: var(--column-max-width);
+  margin-inline: auto;
+  background: var(--color-surface-darker);
+  color: var(--color-text-on-dark);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+@media (min-width: 768px) {
+  body { padding-block: var(--space-xl); }
+  .page {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+/* ---------- Títulos ---------- */
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+/* ---------- Hero: foto de ponta a ponta que dissolve no fundo preto da página ---------- */
+.hero {
+  position: relative;
+  color: var(--color-text-on-dark);
+  text-align: center;
+}
+
+/* A máscara apaga a base da foto, que se mistura ao fundo preto e conversa com os cards */
+.hero__photo {
+  display: block;
+  width: 100%;
+  height: 32rem;
+  object-fit: cover;
+  object-position: 50% 50%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+/* Identidade centralizada em todos os breakpoints: sobe sobre a base dissolvida da foto */
+.hero__identity {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(var(--space-2xl) * -2);
+  padding: var(--space-lg) var(--space-md) 0;
+}
+
+/* O h1 só envolve a logomarca (texto acessível vem do alt) */
+.hero__brand {
+  line-height: 0;
+}
+
+.hero__logo {
+  display: block;
+  width: min(100%, 17.25rem); /* 15rem + 15% */
+  height: auto;
+  margin-inline: auto;
+  translate: 0 25%; /* desce 25% da própria altura (10% + 15%), sem alterar o layout */
+}
+
+.hero__tagline {
+  max-width: 20rem;
+  /* Espaço extra no topo para a logomarca descer sem encostar na frase (translate não muda o fluxo) */
+  margin: calc(var(--space-md) + var(--space-xl)) auto var(--space-xl);
+  padding-inline: var(--space-md);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-border);
+  translate: 0 25%; /* desce 25% da própria altura, igual à logomarca */
+}
+
+.hero__tagline strong {
+  color: var(--color-text-on-dark);
+}
+
+@media (min-width: 768px) {
+  .hero__logo { width: min(100%, 20.7rem); } /* 18rem + 15% */
+  .hero__tagline { max-width: 26rem; font-size: var(--text-base); }
+}
+
+/* ---------- Links (cards com foto ao fundo) ---------- */
+.links {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding-top: var(--card-cutout-rise);
+}
+
+.links__list {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.link-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: var(--card-min-height);
+  padding: var(--space-sm) var(--space-md) var(--space-sm) var(--space-sm);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--color-surface-dark);
+  color: var(--color-text-on-dark);
+  border-radius: 10px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease;
+}
+
+.link-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Foto na metade direita, dissolvida para o fundo do card (sem sobrepor o texto) */
+.link-card__image {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: 60%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0.8;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 60%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 60%);
+}
+
+.link-card__badge {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--card-badge-size);
+  width: var(--card-badge-size);
+  height: var(--card-badge-size);
+  background: var(--color-bg);
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.link-card:hover .link-card__badge,
+.link-card:focus-visible .link-card__badge {
+  background: var(--color-bg);
+  color: var(--color-accent);
+}
+
+/* Card de destaque: a modelo recortada sai para fora do card, com o rosto acima da borda */
+.link-card--destaque {
+  overflow: visible;
+  padding-right: 8rem;
+}
+
+.link-card--destaque .link-card__image {
+  inset: auto var(--space-sm) 0 auto;
+  z-index: 1;
+  width: auto;
+  height: var(--card-cutout-height);
+  max-width: none;
+  object-fit: contain;
+  opacity: 1;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Variação: texto alinhado à direita, encostado na foto do card */
+.link-card--texto-direita {
+  margin-right: 76px;
+  border-bottom-left-radius: 0;
+  border-top-left-radius: 0;
+}
+
+.link-card--texto-direita .link-card__body {
+  align-items: flex-end;
+  text-align: right;
+}
+
+/* Variação: recorte à esquerda (o card sobe a altura do recorte para não cobrir o card anterior) */
+.link-card--esquerda {
+  margin-top: var(--card-cutout-rise);
+  margin-left: 76px;
+  border-bottom-right-radius: 0;
+  border-top-right-radius: 0;
+  padding-right: var(--space-md);
+  padding-left: 10.5rem;
+}
+
+.link-card--esquerda .link-card__image {
+  inset: auto auto 0 var(--space-sm);
+}
+
+.link-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.link-card__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.link-card__text {
+  font-size: var(--text-xs);
+  line-height: 1.35;
+}
+
+.link-card__arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--space-lg);
+  width: var(--space-lg);
+  height: var(--space-lg);
+}
+
+.link-card__arrow svg,
+.link-card__badge svg,
+.footer__social-link svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.link-card__badge circle[r=".6"],
+.footer__social-link circle[r=".6"] {
+  fill: currentColor;
+}
+
+@media (min-width: 768px) {
+  .link-card__text { font-size: var(--text-sm); }
+}
+
+/* ---------- Serviços (dentro da hero: ícones em linha com divisórias verticais) ---------- */
+/* Os 5 serviços ficam sempre na mesma linha (mobile e desktop), em colunas de mesma largura.
+   Cada rótulo quebra em 2 linhas dentro da sua coluna. */
+.services {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  margin-top: -6px;
+  margin-bottom: 20px;
+  translate: 0 5%; /* desce 5% da própria altura, sem alterar o layout */
+  padding: var(--space-xs) var(--space-xs) var(--space-lg);
+}
+
+/* Divisória vertical que afina e some nas pontas */
+.services li {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.services li::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent 0%, var(--color-highlight-on-dark) 50%, transparent 100%);
+}
+
+.services li:first-child::before {
+  display: none;
+}
+
+.services__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  height: 100%;
+  padding: var(--space-xs) 0.125rem; /* respiro entre o texto e a divisória */
+  color: var(--color-highlight-on-dark);
+  text-align: center;
+  opacity: 0.8; /* transparência leve no conteúdo (ícone e texto) */
+  transition: color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.services__icon {
+  flex: 0 0 auto;
+  width: 2.75rem; /* 10% maior que 2.5rem */
+  height: 2.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Fonte proporcional à largura da coluna (cqw), para a palavra mais longa caber em 1/5 da largura.
+   O teto é a escala anterior, 10% menor que --text-xs. */
+.services__label {
+  font-size: clamp(0.4rem, 2.3cqw, calc(var(--text-xs) * 0.9));
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ---------- Texto de introdução ---------- */
+.intro {
+  margin: var(--space-lg) var(--space-md) 0;
+  padding: var(--space-lg) var(--space-md);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  text-align: center;
+  color: var(--color-border);
+}
+
+.intro strong {
+  color: var(--color-text-on-dark);
+}
+
+@media (min-width: 768px) {
+  .intro { margin-inline: var(--space-xl); font-size: var(--text-base); }
+}
+
+/* ---------- Sobre mim (painel escuro com foto) ---------- */
+/* Painel de ponta a ponta (sem margens laterais): foto cobre tudo e o texto fica embaixo */
+/* A foto fica em cima e o texto logo abaixo, no cinza que continua a base da foto (sem sobrepor o rosto).
+   O fundo muda de preto para cinza na metade da foto: os cantos arredondados de cima mostram o preto da página
+   e o de baixo mostra o cinza, que se funde com a seção Dúvidas. */
+/* A seção não tem fundo: a foto (transparente) fica sobre a página preta. O cinza fica só no bloco de texto */
+.about {
+  --about-photo-height: 30rem;
+  margin-top: var(--space-xl);
+  color: var(--color-text);
+  scroll-margin-top: var(--space-md);
+}
+
+.about__photo {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: var(--about-photo-height);
+  object-fit: cover;
+  object-position: 50% top;
+}
+
+/* Espaço inferior mantém o cinza da seção até separar o botão da seção Dúvidas */
+.about__body {
+  padding: var(--space-lg) var(--space-md) var(--space-2xl);
+  background: var(--gray-sobre-mim);
+}
+
+.about__text {
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: var(--touch-target);
+  margin-top: var(--space-lg);
+  padding-inline: var(--space-md);
+  background: var(--color-highlight-on-dark);
+  border: 1px solid #000;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  border-radius: var(--radius-full);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Rosé no estado normal; branco-creme (--color-bg) no hover */
+.button:hover {
+  background: var(--color-bg);
+  color: var(--color-accent);
+}
+
+.button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 768px) {
+  .about { --about-photo-height: 38rem; }
+  .about__body { padding: var(--space-xl) var(--space-xl) var(--space-2xl); }
+  .about__text { font-size: var(--text-base); }
+}
+
+/* ---------- Dúvidas ---------- */
+/* Fundo rosé (semântica de destaque sobre escuro). Texto escuro para leitura. */
+.faq {
+  padding: var(--space-2xl) var(--space-md);
+  background: var(--color-highlight-on-dark);
+  border-top: 1px solid #000;
+  color: var(--color-text);
+}
+
+.faq .title {
+  margin-bottom: var(--space-sm);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--color-text-muted);
+}
+
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 3.5rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__item summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.faq__item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq__item p {
+  padding-bottom: var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .faq { padding-inline: var(--space-xl); }
+}
+
+/* ---------- Rodapé ---------- */
+.footer {
+  position: relative;
+  padding: var(--space-xl) var(--space-md);
+  background: var(--color-surface-darker);
+  color: var(--color-text-on-dark);
+}
+
+/* Redes sociais à esquerda e logo em branco à direita, na mesma linha */
+.footer__connect {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.footer__label {
+  font-size: var(--text-xs);
+  color: var(--color-border);
+}
+
+.footer__signature {
+  flex: 0 0 auto;
+  width: 7.5rem;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+.footer__social {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.footer__social-link {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: 1px solid var(--color-ring);
+  border-radius: var(--radius-full);
+  transition: background-color 0.2s ease;
+}
+
+.footer__social-link:hover {
+  background: var(--color-surface-dark);
+}
+
+/* Endereço em uma linha, alinhado à esquerda, acima da linha de direitos */
+.footer__address {
+  margin-top: var(--space-lg);
+  font-style: normal;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-border);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Linha única, com borda superior; o tamanho da fonte acompanha a largura da tela */
+.footer__credit {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-surface-dark);
+  font-size: clamp(0.5rem, 2.5vw, 0.75rem);
+  line-height: 1.5;
+  color: var(--color-border);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Área de toque de 44px sem alterar a aparência do texto */
+.footer__credit-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: inherit;
+}
+
+@media (min-width: 768px) {
+  .footer { padding-inline: var(--space-xl); }
+  .footer__signature { width: 10rem; }
+}
